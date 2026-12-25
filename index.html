@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARIVA | See It Before You Own It</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-nav" id="site-nav"></header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>See it before you <span>own it.</span></h1>
+        <p>ARIVA brings furniture, decor, and accessories to life with 3D and Augmented Reality. Explore products in your space before you buy.</p>
+        <div class="hero-actions">
+          <a class="btn" href="shop.php">Shop Now</a>
+          <a class="btn outline" href="login.php" id="heroAuthBtn">Login / Sign Up</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">🛋️</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Why ARIVA</h2>
+        <p>A smarter way to shop with confidence.</p>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">🧊</div>
+        <h3>3D Product View</h3>
+        <p>Inspect every angle with interactive 3D models right in your browser.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📱</div>
+        <h3>Augmented Reality</h3>
+        <p>Place products in your real space on supported mobile devices.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🎤</div>
+        <h3>Voice Control</h3>
+        <p>Search, open models, and manage your cart using simple voice commands.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🛒</div>
+        <h3>Easy Shopping</h3>
+        <p>Save favorites, manage your cart, and track orders in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-head">
+      <div>
+        <h2>Ready to explore?</h2>
+        <p>Browse our collection and view products in 3D/AR.</p>
+      </div>
+      <a class="btn dark" href="shop.php">Browse Products</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 ARIVA</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    ARIVA.mountNav('home');
+    ARIVA.api('me').then(data => {
+      ARIVA.boot.user = data.user || null;
+      ARIVA.boot.isAdmin = !!(data.user && ['mharshitha775@gmail.com'].includes(data.user.email.toLowerCase()));
+      ARIVA.csrfToken = data.csrf || ARIVA.csrfToken;
+      ARIVA.mountNav('home');
+      if (ARIVA.isLoggedIn()) {
+        const btn = document.getElementById('heroAuthBtn');
+        btn.textContent = 'Go to Shop';
+        btn.href = 'shop.php';
+        btn.classList.remove('outline');
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>
