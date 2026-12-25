@@ -1,0 +1,15 @@
+# Private user data
+users.json
+profiles.json
+orders.json
+
+# Runtime data
+data/users.json
+data/profiles.json
+data/orders.json
+
+# User uploads
+uploads/
+
+# Environment files
+.env
