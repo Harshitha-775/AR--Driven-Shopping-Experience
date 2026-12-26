@@ -326,3 +326,9 @@ Suggestions, improvements and contributions are welcome through GitHub issues an
 ---
 
 **ARIVA – See It Before You Own It.**
+
+## 📝 Project Note
+
+ARIVA was developed as a mini project for academic purposes. Therefore, only a limited number of products have been included to demonstrate its core functionalities.
+
+The project is open for further development. Users and developers are welcome to add more products, enhance existing features, integrate new technologies, and customize the platform according to their requirements.
